@@ -1,7 +1,7 @@
 {
   "name": "seq00",
   "displayName": "SEQ00",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Track film and VFX production in SEQ00: check which studio/account is connected, browse projects, shots, versions, approvals, timeline notes, shoot days, call sheets, budgets and costs; create or update shots and projects, add notes and comments, upload videos from a URL, a one-time upload link or inline base64 as new versions, inspect or delete versions, review versions, manage custom fields, shoot day shots, crew and equipment, and create client review links.",
   "author": {
     "name": "SEQ00",
@@ -24,7 +24,7 @@
     "video upload",
     "file upload"
   ],
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://seq00.com/en/panel",
   "supportUrl": "https://seq00.com/en/press",
   "privacyPolicyUrl": "https://seq00.com/kvkk",
