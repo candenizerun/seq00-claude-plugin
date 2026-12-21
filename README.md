@@ -35,7 +35,7 @@ Lists are paginated, with at most 50 items per page. The studio, user and role a
 
 ## Data handling
 
-The connector reads and writes production data inside the user's own SEQ00 studio: projects, shots, versions, comments, timeline notes, review decisions and related activity. Requests go only to `mcp.seq00.com` (`/mcp`, OAuth metadata, `/register`, `/authorize`, `/oauth/login`, `/token`) and the user's own SEQ00 studio database on SEQ00's server; nothing is sent to any other third-party service and the plugin collects no telemetry. The server stores OAuth tokens only as SHA-256 hashes. To disconnect, remove the SEQ00 connector in claude.ai or uninstall the plugin. See the SEQ00 privacy policy (https://seq00.com/kvkk) and terms of service (https://seq00.com/kullanim-kosullari).
+The connector reads and writes production data inside the user's own SEQ00 studio: projects, shots, versions, comments, timeline notes, review decisions and related activity. Requests go only to `mcp.seq00.com` (`/mcp`, OAuth metadata, `/register`, `/authorize`, `/oauth/login`, `/token`) and the user's own SEQ00 studio database on SEQ00's server; nothing is sent to any other third-party service and the plugin collects no telemetry. The server stores OAuth tokens only as SHA-256 hashes. Data written through the connector stays in your SEQ00 studio's database until you or a studio administrator deletes it there. OAuth access tokens expire after one hour and refresh tokens after 30 days. To disconnect, remove the SEQ00 connector in claude.ai or uninstall the plugin. See the SEQ00 privacy policy (https://seq00.com/kvkk) and terms of service (https://seq00.com/kullanim-kosullari).
 
 ## Support
 
