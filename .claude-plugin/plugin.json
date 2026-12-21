@@ -23,8 +23,5 @@
   "documentationUrl": "https://seq00.com/en/panel",
   "supportUrl": "https://seq00.com/en/press",
   "privacyPolicyUrl": "https://seq00.com/kvkk",
-  "termsOfServiceUrl": "https://seq00.com/kullanim-kosullari",
-  "network": {
-    "hosts": ["mcp.seq00.com"]
-  }
+  "termsOfServiceUrl": "https://seq00.com/kullanim-kosullari"
 }
