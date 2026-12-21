@@ -9,13 +9,13 @@ This plugin bundles two things:
 
 There are no local scripts, hooks, executables or stored secrets in the plugin. Everything it does goes through the SEQ00 remote MCP server.
 
-## Install
+## Setup
 
-In Claude Code, install the seq00 plugin from the candenizerun/seq00-claude-plugin repository, which is also listed in the Claude plugin directory. On claude.ai, add the plugin from the directory and then connect the SEQ00 connector as described below.
+In Claude Code, add the seq00 plugin from the candenizerun/seq00-claude-plugin repository, which is also listed in the Claude plugin directory. On claude.ai, add the plugin from the directory and then connect the SEQ00 connector as described below.
 
 ## Connect
 
-After installing the plugin, open it under Connectors and connect the SEQ00 connector. You sign in through SEQ00's OAuth 2.1 flow on the SEQ00 MCP sign-in page: enter your studio name (the subdomain part of your studio address), your username and your password. No credentials are stored in the plugin files; authentication is handled by the connector.
+After adding the plugin, open it under Connectors and connect the SEQ00 connector. You sign in through SEQ00's OAuth 2.1 flow on the SEQ00 MCP sign-in page: enter your studio name (the subdomain part of your studio address), your username and your password. No secrets or keys are stored in the plugin files; authentication is handled by the connector.
 
 Claude Code connects to the same remote server directly and runs the same OAuth sign-in when you authenticate the SEQ00 server. To check which studio and user the connector is bound to, ask Claude to call whoami, which returns the studio name, slug, studio address, username, full name and role. To switch studios, disconnect the SEQ00 connector and connect it again with the desired studio, username and password.
 
@@ -33,7 +33,7 @@ Lists are paginated, with at most 50 items per page. The studio, user and role a
 
 ## Data handling
 
-The connector reads and writes production data inside the user's own SEQ00 studio: projects, shots, versions, comments, timeline notes, review decisions, shoot days and call sheets, crew and equipment, budgets and cost data, leave records, work sessions, todos, custom field values and client review links. Video versions are stored as a 720p review proxy and a thumbnail inside the studio's SEQ00 storage (SEQ00's server, or Cloudflare R2 when the studio has cloud storage enabled); the original file is discarded after transcoding. When you ask it to add a version from a link, the server downloads the video file from the public address you provide. When you ask for an upload link, the video file is uploaded directly from your machine to a single-use SEQ00 upload link valid for 15 minutes. For inline base64 uploads the file content is sent inside the MCP tool call. No other data is sent to any third-party service, and the plugin collects no telemetry. Requests go only to the SEQ00 MCP server (its MCP, OAuth and upload endpoints) and the user's own SEQ00 studio database on SEQ00's server. The server stores OAuth tokens only as SHA-256 hashes. Data written through the connector stays in your SEQ00 studio's database until you or a studio administrator deletes it there. OAuth access tokens expire after one hour and refresh tokens after 30 days. To disconnect, remove the SEQ00 connector in claude.ai or uninstall the plugin. See the SEQ00 privacy policy and terms of service on the SEQ00 website for details on data handling.
+The connector reads and writes production data inside the user's own SEQ00 studio: projects, shots, versions, comments, timeline notes, review decisions, shoot days and call sheets, crew and equipment, budgets and cost data, leave records, work sessions, todos, custom field values and client review links. Video versions are stored as a 720p review proxy and a thumbnail inside the studio's SEQ00 storage (SEQ00's server, or Cloudflare R2 when the studio has cloud storage enabled); the original file is discarded after transcoding. When you ask it to add a version from a link, the server fetches the video file from the public address you provide. When you ask for an upload link, the video file is uploaded directly from your machine to a single-use SEQ00 upload link valid for 15 minutes. For inline base64 uploads the file content is sent inside the MCP tool call. No other data is sent to any third-party service, and the plugin collects no telemetry. Requests go only to the SEQ00 MCP server (its MCP, OAuth and upload endpoints) and the user's own SEQ00 studio database on SEQ00's server. The server stores OAuth tokens only as SHA-256 hashes. Data written through the connector stays in your SEQ00 studio's database until you or a studio administrator deletes it there. OAuth access tokens expire after one hour and refresh tokens after 30 days. To disconnect, remove the SEQ00 connector in claude.ai or remove the plugin. See the SEQ00 privacy policy and terms of service on the SEQ00 website for details on data handling.
 
 ## Support
 
