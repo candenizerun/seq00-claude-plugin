@@ -1,8 +1,8 @@
 {
   "name": "seq00",
   "displayName": "SEQ00",
-  "version": "1.0.0",
-  "description": "Track film and VFX production in SEQ00: browse projects and shots, review pending version approvals, create shots, add timeline notes and version comments, and approve or request changes on versions.",
+  "version": "1.1.0",
+  "description": "Track film and VFX production in SEQ00: browse projects, shots, versions, approvals, timeline notes, shoot days, call sheets, budgets and costs; create or update shots and projects, add notes and comments, review versions, manage custom fields, shoot day shots, crew and equipment, and create client review links.",
   "author": {
     "name": "SEQ00",
     "email": "contact@seq00.com",
@@ -17,7 +17,10 @@
     "production tracking",
     "shot tracking",
     "post-production",
-    "review"
+    "review",
+    "call sheet",
+    "production planning",
+    "budget"
   ],
   "icon": "./icon.png",
   "documentationUrl": "https://seq00.com/en/panel",
