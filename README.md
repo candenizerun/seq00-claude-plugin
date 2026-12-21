@@ -1,6 +1,6 @@
 # SEQ00
 
-SEQ00 is a film and VFX production-tracking platform: projects, shots (planlar), versions, timeline notes, comments and review approvals.
+SEQ00 is a film and VFX production-tracking platform: projects, shots (planlar), versions, timeline notes, comments, review approvals, shoot days and call sheets, crew and equipment, budgets, costs and todos.
 
 This plugin bundles two things:
 
@@ -27,15 +27,15 @@ Claude Code connects to the same server directly and runs the same OAuth sign-in
 
 ## Tools
 
-Reading: `list_projects`, `list_shots(project_id, status?, limit?, cursor?)`, `list_pending_approvals(project_id?, limit?, cursor?)`.
+**Reading (18):** `list_projects`, `list_shots(project_id, status?, limit?, cursor?)`, `list_pending_approvals(project_id?, limit?, cursor?)`, `get_shot(shot_id)`, `list_versions(shot_id, limit?, cursor?)`, `list_timeline_notes(shot_id, status?, limit?, cursor?)`, `list_version_comments(version_id, limit?, cursor?)`, `list_users(q?, limit?, cursor?)`, `search(query, limit?, cursor?)`, `get_version_qc(version_id)`, `list_budget(project_id, status?, limit?, cursor?)`, `get_project_cost(project_id)`, `list_shoot_days(project_id?, limit?, cursor?)`, `get_call_sheet(day_id)`, `list_leaves(user_id?, status?, limit?, cursor?)`, `list_work_sessions(project_id?, user_id?, limit?, cursor?)`, `get_producer_briefing`, `list_todos(project_id?, assignee_id?, include_done?, limit?, cursor?)`.
 
-Writing: `create_shot` (supervisor and above), `update_shot` (supervisor and above; an assigned artist may update only the status), `add_timeline_note` (artist and above), `add_version_comment` (artist and above), `review_version` (supervisor and above: approve marks the version approved and the shot "Tamamlandı"; reject sets the shot "Revize").
+**Writing (13):** `create_shot`, `update_shot`, `add_timeline_note`, `add_version_comment`, `review_version` (supervisor and above: approve marks the version approved and the shot "Tamamlandı"; reject sets the shot "Revize"), `create_project` (admin), `delete_shot` (supervisor and above; soft delete to trash), `resolve_timeline_note` (artist and above), `update_custom_fields` (supervisor and above), `create_client_review_link` (supervisor and above; creates a public review link for a shot or project), `add_shot_to_shoot_day`, `add_shoot_day_crew`, `update_equipment_status` (supervisor and above).
 
-Lists are paginated, with at most 50 items per page. The studio, user and role are taken only from the signed-in token and are re-checked against the studio database on every request.
+Lists are paginated, with at most 50 items per page. The studio, user and role are taken only from the signed-in token and are re-checked against the studio database on every request. Non-supervisor roles only see their own leave records and work sessions.
 
 ## Data handling
 
-The connector reads and writes production data inside the user's own SEQ00 studio: projects, shots, versions, comments, timeline notes, review decisions and related activity. Requests go only to `mcp.seq00.com` (`/mcp`, OAuth metadata, `/register`, `/authorize`, `/oauth/login`, `/token`) and the user's own SEQ00 studio database on SEQ00's server; nothing is sent to any other third-party service and the plugin collects no telemetry. The server stores OAuth tokens only as SHA-256 hashes. Data written through the connector stays in your SEQ00 studio's database until you or a studio administrator deletes it there. OAuth access tokens expire after one hour and refresh tokens after 30 days. To disconnect, remove the SEQ00 connector in claude.ai or uninstall the plugin. See the SEQ00 privacy policy (https://seq00.com/kvkk) and terms of service (https://seq00.com/kullanim-kosullari).
+The connector reads and writes production data inside the user's own SEQ00 studio: projects, shots, versions, comments, timeline notes, review decisions, shoot days and call sheets, crew and equipment, budgets and cost data, leave records, work sessions, todos, custom field values and client review links. Requests go only to `mcp.seq00.com` (`/mcp`, OAuth metadata, `/register`, `/authorize`, `/oauth/login`, `/token`) and the user's own SEQ00 studio database on SEQ00's server; nothing is sent to any other third-party service and the plugin collects no telemetry. The server stores OAuth tokens only as SHA-256 hashes. Data written through the connector stays in your SEQ00 studio's database until you or a studio administrator deletes it there. OAuth access tokens expire after one hour and refresh tokens after 30 days. To disconnect, remove the SEQ00 connector in claude.ai or uninstall the plugin. See the SEQ00 privacy policy (https://seq00.com/kvkk) and terms of service (https://seq00.com/kullanim-kosullari).
 
 ## Support
 
